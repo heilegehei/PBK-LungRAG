@@ -1,0 +1,236 @@
+project:
+  name: "PBK-LungRAG"
+  version: "1.0.0"
+  clinical_boundary: "pure_tcm_prescribing_boundary"
+
+paths:
+  data_root_env: "PBK_LUNGRAG_DATA_ROOT"
+  default_data_root: "data"
+  dev_dataset_dir: "dev_cohort"
+  dev_cases_json: "dev_cohort/cases_dev.json"
+  dev_rag_corpus_jsonl: "dev_cohort/corpus_dev.jsonl"
+  dev_5fold_splits_json: "dev_cohort/cv5_patient_splits.json"
+  herb_norm_dict_json: "dictionaries/herb_norm_dict.json"
+  patent_med_catalog_json: "dictionaries/patent_med_catalog.json"
+  ext_dataset_dir: "heldout_cohort"
+  ext_cases_json: "heldout_cohort/cases_heldout.json"
+  ext_rag_eval_jsonl: "heldout_cohort/eval_heldout.jsonl"
+  ext_herb_patent_patch_json: "dictionaries/heldout_herb_patch.json"
+  external_guidelines_dir: "external_guidelines"
+  safety_rules_json: "config/safety_rules_oncology_tcm.json"
+  output_dir: "outputs"
+  index_cache_dir: "outputs/indices"
+  runs_dir: "outputs/runs"
+
+models:
+  local_backbones:
+    i7:
+      alias: "i7"
+      model_id: "InternLM/internlm2_5-7b-chat"
+      serving_engine: "vllm"
+      dtype: "bfloat16"
+      host: "127.0.0.1"
+      port: 8000
+      base_url: "http://127.0.0.1:8000/v1"
+      api_key_env: "VLLM_API_KEY"
+      default_api_key: "EMPTY"
+      max_model_len: 32768
+      gpu_memory_utilization: 0.88
+      role: "primary_local_backbone"
+
+  cloud_upper_bound_b1:
+    alias: "b1_cloud"
+    api_key_env: "CLOUD_API_KEY"
+    api_base_env: "CLOUD_API_BASE"
+    model_env: "CLOUD_B1_MODEL"
+    default_model: "deepseek-chat"
+    timeout_sec: 120
+    max_retries: 3
+
+  graph_builder_cloud_api:
+    alias: "cloud_graph_builder"
+    api_key_env: "CLOUD_API_KEY"
+    api_base_env: "CLOUD_API_BASE"
+    model_env: "CLOUD_GRAPH_MODEL"
+    default_model: "deepseek-chat"
+    max_concurrency: 8
+    timeout_sec: 90
+    max_retries: 3
+
+  embedding:
+    model_id: "BAAI/bge-m3"
+    dimension: 1024
+    max_length: 1024
+    batch_size: 64
+    normalize_embeddings: true
+    device: "auto"
+
+  reranker:
+    model_id: "BAAI/bge-reranker-v2-m3"
+    max_length: 1024
+    batch_size: 32
+    device: "auto"
+
+generation_defaults:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 1536
+  seeds: [42, 43, 44]
+  max_retries: 3
+  retry_backoff_sec: 2.0
+  enforce_json_schema: true
+  pure_tcm_disclaimer: "Pure-TCM assistive reference only; Western-medicine prescribing is strictly prohibited and all dosages require licensed-physician verification."
+
+retrieval_defaults:
+  top_k: 5
+  coarse_top_k: 20
+  rrf_k: 60
+  weighted_hybrid_alpha_dense: 0.6
+  weighted_hybrid_beta_sparse: 0.4
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  default_chunking: "C-Struct"
+  default_kb_org: "KB-Mixed"
+
+benchmark_methods:
+  B0:
+    name: "No-RAG-Local-7B"
+    category: "baseline_lower"
+    retrieval_enabled: false
+  B1:
+    name: "Closed-Book-Cloud-671B"
+    category: "baseline_upper"
+    retrieval_enabled: false
+    use_cloud_b1: true
+  R1:
+    name: "BM25"
+    category: "sparse"
+    top_k: 5
+    bm25_k1: 1.5
+    bm25_b: 0.75
+  R2:
+    name: "Dense-BGE-M3"
+    category: "dense"
+    top_k: 5
+    embedding_model: "BAAI/bge-m3"
+  R3:
+    name: "RRF-Hybrid"
+    category: "hybrid"
+    top_k: 5
+    coarse_top_k: 20
+    rrf_k: 60
+  R4:
+    name: "Weighted-Hybrid"
+    category: "hybrid"
+    top_k: 5
+    coarse_top_k: 20
+    alpha_dense: 0.6
+    beta_sparse: 0.4
+    score_norm: "minmax"
+  R5:
+    name: "Hybrid-Rerank"
+    category: "rerank"
+    top_k: 5
+    coarse_top_k: 20
+    fusion: "rrf"
+    reranker_model: "BAAI/bge-reranker-v2-m3"
+  R6:
+    name: "QueryDecomp-HyDE"
+    category: "query_transform"
+    top_k: 5
+    coarse_top_k: 20
+    sub_queries: ["wm_stage_and_red_flags", "tcm_syndrome_and_prescription"]
+    enable_hyde_ablation: true
+  R7:
+    name: "Parent-Child"
+    category: "hierarchical"
+    top_k: 5
+    chunking_override: "C-Struct"
+    child_max_tokens: 320
+    backfill_parent: true
+    prepend_path_prefix: true
+  R8:
+    name: "Long-Context"
+    category: "long_context"
+    retrieval_enabled: false
+    max_context_tokens: 16384
+    representative_cases_per_subtype: 3
+    include_guideline_digest: true
+  R9:
+    name: "Microsoft-GraphRAG"
+    category: "graph_rag"
+    top_k: 5
+    search_mode: "local"
+    enable_global_ablation: true
+    community_algorithm: "leiden"
+    max_community_level: 2
+  R10:
+    name: "MedGraphRAG"
+    category: "graph_rag"
+    top_k: 5
+    tiers: ["patient_case", "clinical_guideline", "tcm_wm_lexicon"]
+    retrieval_algo: "u_retrieval"
+  R11:
+    name: "LightRAG"
+    category: "graph_rag"
+    top_k: 5
+    retrieval_mode: "hybrid"
+    dual_level_keys: ["low_level_entity", "high_level_theme"]
+  R12:
+    name: "HippoRAG-2"
+    category: "graph_rag"
+    top_k: 5
+    ppr_damping: 0.85
+    ppr_max_iter: 50
+    open_ie_triples: true
+  R13:
+    name: "Clinical-CRAG"
+    category: "corrective"
+    top_k: 5
+    relevance_threshold: 0.45
+    min_kept_docs: 2
+    web_search_disabled: true
+    fallback_action: "broaden_local_query_or_conservative_abstain"
+  R14:
+    name: "Case-Trajectory"
+    category: "case_memory"
+    top_k: 5
+    match_dimensions: ["cancer_subtype_at_visit", "wm_phases", "tcm_syndromes_std", "is_followup"]
+    include_followup_trajectory: true
+  R15:
+    name: "Agentic-Iter"
+    category: "agentic"
+    top_k: 5
+    max_steps: 3
+    allow_query_refinement: true
+
+controlled_ablations:
+  kb_size_sweep:
+    ratios: [0.2, 0.4, 0.6, 0.8, 1.0]
+    seed: 101
+    stratify_by: ["source_type", "cohort_era"]
+  chunking_strategies:
+    C-Fixed:
+      chunk_size_tokens: 448
+      min_tokens: 400
+      max_tokens: 512
+      overlap_ratio: 0.20
+    C-Struct:
+      child_max_tokens: 320
+      preserve_prescription_integrity: true
+      prepend_deterministic_path: true
+    C-Semantic:
+      similarity_drop_percentile: 20
+      min_chunk_tokens: 128
+      max_chunk_tokens: 512
+  kb_organization:
+    KB-Mixed:
+      mode: "single_index"
+    KB-Split:
+      mode: "dual_isolated_index"
+      general_kb_top_k: 2
+      case_kb_top_k: 3
+      injection_order: ["general_guidelines", "pbk_cases"]
+  safety_patch:
+    modes: ["Safety-Off", "Safety-On"]
+    max_correction_rounds: 1

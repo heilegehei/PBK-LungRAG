@@ -1,0 +1,34 @@
+# Google Colab (A100 / H100, CUDA 12.x, Python 3.10/3.11) dependencies
+# Note: Do not hard-pin torch here so vllm aligns with Colab's preinstalled CUDA runtime.
+
+# Local OpenAI-compatible serving & Cloud API clients
+vllm>=0.6.3
+openai>=1.50.0
+httpx>=0.27.0
+tenacity>=8.5.0
+
+# Dense embeddings, cross-encoder reranking, vector & lexical retrieval
+FlagEmbedding>=1.2.11
+sentence-transformers>=3.0.0
+transformers>=4.44.0
+faiss-cpu>=1.8.0
+rank-bm25>=0.2.2
+jieba>=0.42.1
+
+# Knowledge graph & clustering (R9-R12)
+networkx>=3.2
+scikit-learn>=1.4.0
+
+# Statistics, tabular export & configuration
+numpy>=1.26.0
+scipy>=1.12.0
+pandas>=2.2.0
+openpyxl>=3.1.2
+pyyaml>=6.0.1
+pydantic>=2.7.0
+tabulate>=0.9.0
+
+# Publication-grade plotting & CLI UX
+matplotlib>=3.8.0
+seaborn>=0.13.0
+tqdm>=4.66.0

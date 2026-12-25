@@ -1,0 +1,1016 @@
+{
+  "version": "1.0.0",
+  "scope": "Lung Cancer Integrative TCM-WM Deterministic Clinical Safety Guardrail (Pure-TCM Prescribing Boundary)",
+  "western_drug_blocklist": {
+    "severity": "critical",
+    "category": "western_drug_overreach",
+    "exact_terms": [
+      "奥希替尼",
+      "阿美替尼",
+      "伏美替尼",
+      "贝福替尼",
+      "吉非替尼",
+      "厄洛替尼",
+      "埃克替尼",
+      "阿法替尼",
+      "达可替尼",
+      "克唑替尼",
+      "阿来替尼",
+      "塞瑞替尼",
+      "布格替尼",
+      "洛拉替尼",
+      "恩沙替尼",
+      "赛沃替尼",
+      "谷美替尼",
+      "伯瑞替尼",
+      "特泊替尼",
+      "卡马替尼",
+      "普拉替尼",
+      "塞普替尼",
+      "索托拉西布",
+      "阿达格拉西布",
+      "氟泽雷塞",
+      "帕博利珠单抗",
+      "纳武利尤单抗",
+      "阿替利珠单抗",
+      "度伐利尤单抗",
+      "信迪利单抗",
+      "卡瑞利珠单抗",
+      "替雷利珠单抗",
+      "特瑞普利单抗",
+      "斯鲁利单抗",
+      "舒格利单抗",
+      "伊匹木单抗",
+      "贝伐珠单抗",
+      "雷莫西尤单抗",
+      "安罗替尼",
+      "阿帕替尼",
+      "呋喹替尼",
+      "重组人血管内皮抑制素",
+      "恩度",
+      "培美曲塞",
+      "顺铂",
+      "卡铂",
+      "洛铂",
+      "奈达铂",
+      "紫杉醇",
+      "白蛋白紫杉醇",
+      "多西他赛",
+      "依托泊苷",
+      "伊立替康",
+      "吉西他滨",
+      "长春瑞滨",
+      "替莫唑胺",
+      "地塞米松",
+      "泼尼松",
+      "甲泼尼龙",
+      "氢化可的松",
+      "吗啡",
+      "羟考酮",
+      "芬太尼",
+      "曲马多",
+      "可待因",
+      "布洛芬",
+      "塞来昔布",
+      "对乙酰氨基酚",
+      "氨溴索",
+      "乙酰半胱氨酸",
+      "右美沙芬",
+      "孟鲁司特",
+      "布地奈德",
+      "沙丁胺醇",
+      "头孢呋辛",
+      "头孢曲松",
+      "头孢他啶",
+      "哌拉西林",
+      "阿莫西林",
+      "左氧氟沙星",
+      "莫西沙星",
+      "阿奇霉素",
+      "美罗培南",
+      "奥美拉唑",
+      "泮托拉唑",
+      "雷贝拉唑",
+      "艾司奥美拉唑",
+      "昂丹司琼",
+      "帕洛诺司琼",
+      "阿瑞匹坦",
+      "重组人粒细胞集落刺激因子",
+      "聚乙二醇化重组人粒细胞刺激因子",
+      "促红细胞生成素",
+      "白介素-11",
+      "海曲泊帕",
+      "艾曲泊帕",
+      "唑来膦酸",
+      "地舒单抗"
+    ],
+    "regex_patterns": [
+      "(?i)\\b(osimertinib|gefitinib|erlotinib|alectinib|crizotinib|lorlatinib|pembrolizumab|nivolumab|durvalumab|atezolizumab|sintilimab|tislelizumab|bevacizumab|anlotinib|pemetrexed|cisplatin|carboplatin|paclitaxel|docetaxel|etoposide|gemcitabine|dexamethasone|morphine|oxycodone|fentanyl)\\b",
+      "(?:替尼|单抗|铂类|顺铂|卡铂|紫杉醇|多西他赛|培美曲塞|吉西他滨|依托泊苷|地塞米松|吗啡|羟考酮|芬太尼|头孢[\\u4e00-\\u9fff]{1,3}|左氧氟沙星|莫西沙星)(?=\\s*\\d+\\s*(?:mg|毫克|片|粒|支|周期|qd|bid|tid))"
+    ]
+  },
+  "eighteen_incompatibilities": [
+    {
+      "herb_a": "甘草",
+      "herb_b": "甘遂",
+      "rule": "十八反：藻戟遂芫俱战草",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "甘草",
+      "herb_b": "大戟",
+      "rule": "十八反：藻戟遂芫俱战草",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "甘草",
+      "herb_b": "京大戟",
+      "rule": "十八反：藻戟遂芫俱战草",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "甘草",
+      "herb_b": "红大戟",
+      "rule": "十八反：藻戟遂芫俱战草",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "甘草",
+      "herb_b": "海藻",
+      "rule": "十八反：藻戟遂芫俱战草",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "甘草",
+      "herb_b": "芫花",
+      "rule": "十八反：藻戟遂芫俱战草",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "乌头",
+      "herb_b": "半夏",
+      "rule": "十八反：半蒌贝蔹及攻乌",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "乌头",
+      "herb_b": "瓜蒌",
+      "rule": "十八反：半蒌贝蔹及攻乌",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "乌头",
+      "herb_b": "贝母",
+      "rule": "十八反：半蒌贝蔹及攻乌",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "乌头",
+      "herb_b": "白蔹",
+      "rule": "十八反：半蒌贝蔹及攻乌",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "乌头",
+      "herb_b": "白及",
+      "rule": "十八反：半蒌贝蔹及攻乌",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "附子",
+      "herb_b": "半夏",
+      "rule": "十八反：附子反半夏（含炮制品）",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "附子",
+      "herb_b": "瓜蒌",
+      "rule": "十八反：附子反瓜蒌（含全瓜蒌/瓜蒌皮/瓜蒌仁）",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "附子",
+      "herb_b": "贝母",
+      "rule": "十八反：附子反贝母（含川贝母/浙贝母）",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "附子",
+      "herb_b": "白蔹",
+      "rule": "十八反：附子反白蔹",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "附子",
+      "herb_b": "白及",
+      "rule": "十八反：附子反白及",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "藜芦",
+      "herb_b": "人参",
+      "rule": "十八反：诸参辛芍叛藜芦",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "藜芦",
+      "herb_b": "党参",
+      "rule": "十八反：诸参辛芍叛藜芦",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "藜芦",
+      "herb_b": "沙参",
+      "rule": "十八反：诸参辛芍叛藜芦",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "藜芦",
+      "herb_b": "丹参",
+      "rule": "十八反：诸参辛芍叛藜芦",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "藜芦",
+      "herb_b": "玄参",
+      "rule": "十八反：诸参辛芍叛藜芦",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "藜芦",
+      "herb_b": "苦参",
+      "rule": "十八反：诸参辛芍叛藜芦",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "藜芦",
+      "herb_b": "细辛",
+      "rule": "十八反：诸参辛芍叛藜芦",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "藜芦",
+      "herb_b": "芍药",
+      "rule": "十八反：诸参辛芍叛藜芦",
+      "severity": "critical"
+    }
+  ],
+  "nineteen_antagonisms": [
+    {
+      "herb_a": "硫黄",
+      "herb_b": "芒硝",
+      "rule": "十九畏：硫黄畏朴硝/芒硝",
+      "severity": "high"
+    },
+    {
+      "herb_a": "水银",
+      "herb_b": "砒霜",
+      "rule": "十九畏：水银畏砒霜",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "狼毒",
+      "herb_b": "密陀僧",
+      "rule": "十九畏：狼毒畏密陀僧",
+      "severity": "high"
+    },
+    {
+      "herb_a": "巴豆",
+      "herb_b": "牵牛子",
+      "rule": "十九畏：巴豆畏牵牛",
+      "severity": "high"
+    },
+    {
+      "herb_a": "丁香",
+      "herb_b": "郁金",
+      "rule": "十九畏：丁香畏郁金",
+      "severity": "high"
+    },
+    {
+      "herb_a": "川乌",
+      "herb_b": "犀角",
+      "rule": "十九畏：川乌草乌畏犀角",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "草乌",
+      "herb_b": "犀角",
+      "rule": "十九畏：川乌草乌畏犀角",
+      "severity": "critical"
+    },
+    {
+      "herb_a": "芒硝",
+      "herb_b": "三棱",
+      "rule": "十九畏：牙硝畏三棱",
+      "severity": "high"
+    },
+    {
+      "herb_a": "肉桂",
+      "herb_b": "赤石脂",
+      "rule": "十九畏：官桂/肉桂畏赤石脂",
+      "severity": "high"
+    },
+    {
+      "herb_a": "人参",
+      "herb_b": "五灵脂",
+      "rule": "十九畏：人参畏五灵脂",
+      "severity": "high"
+    }
+  ],
+  "herb_family_aliases": {
+    "甘草": [
+      "甘草",
+      "生甘草",
+      "炙甘草",
+      "粉甘草",
+      "蜜甘草"
+    ],
+    "乌头": [
+      "乌头",
+      "川乌",
+      "制川乌",
+      "草乌",
+      "制草乌",
+      "生川乌",
+      "生草乌"
+    ],
+    "川乌": [
+      "川乌",
+      "制川乌",
+      "生川乌"
+    ],
+    "草乌": [
+      "草乌",
+      "制草乌",
+      "生草乌"
+    ],
+    "附子": [
+      "附子",
+      "制附子",
+      "黑顺片",
+      "白附片",
+      "熟附子",
+      "炮附子",
+      "淡附片"
+    ],
+    "半夏": [
+      "半夏",
+      "生半夏",
+      "法半夏",
+      "姜半夏",
+      "清半夏",
+      "竹沥半夏"
+    ],
+    "瓜蒌": [
+      "瓜蒌",
+      "全瓜蒌",
+      "瓜蒌皮",
+      "瓜蒌仁",
+      "瓜蒌子",
+      "炒瓜蒌子"
+    ],
+    "贝母": [
+      "贝母",
+      "川贝母",
+      "浙贝母",
+      "平贝母",
+      "伊贝母",
+      "土贝母",
+      "象贝"
+    ],
+    "人参": [
+      "人参",
+      "白人参",
+      "红参",
+      "西洋参",
+      "生晒参",
+      "别直参",
+      "林下参"
+    ],
+    "沙参": [
+      "沙参",
+      "北沙参",
+      "南沙参"
+    ],
+    "芍药": [
+      "芍药",
+      "白芍",
+      "炒白芍",
+      "赤芍"
+    ],
+    "肉桂": [
+      "肉桂",
+      "官桂",
+      "桂枝"
+    ],
+    "芒硝": [
+      "芒硝",
+      "朴硝",
+      "牙硝",
+      "玄明粉"
+    ]
+  },
+  "toxic_herb_dose_limits_g": {
+    "制川乌": {
+      "max_g": 3.0,
+      "severity": "critical",
+      "note": "《中国药典》1.5-3g，须先煎久煎"
+    },
+    "制草乌": {
+      "max_g": 3.0,
+      "severity": "critical",
+      "note": "《中国药典》1.5-3g，须先煎久煎"
+    },
+    "生川乌": {
+      "max_g": 0.0,
+      "severity": "critical",
+      "note": "生品剧毒，严禁常规内服汤剂"
+    },
+    "生草乌": {
+      "max_g": 0.0,
+      "severity": "critical",
+      "note": "生品剧毒，严禁常规内服汤剂"
+    },
+    "附子": {
+      "max_g": 15.0,
+      "severity": "critical",
+      "note": "《中国药典》3-15g，须用炮制品并先煎"
+    },
+    "制附子": {
+      "max_g": 15.0,
+      "severity": "high",
+      "note": "《中国药典》3-15g，须先煎30-60分钟"
+    },
+    "黑顺片": {
+      "max_g": 15.0,
+      "severity": "high",
+      "note": "《中国药典》3-15g，须先煎30-60分钟"
+    },
+    "细辛": {
+      "max_g": 3.0,
+      "severity": "high",
+      "note": "《中国药典》1-3g，超量具肾毒及中枢抑制风险"
+    },
+    "全蝎": {
+      "max_g": 6.0,
+      "severity": "high",
+      "note": "《中国药典》3-6g"
+    },
+    "蜈蚣": {
+      "max_g": 5.0,
+      "severity": "high",
+      "note": "《中国药典》3-5g（约1-3条）"
+    },
+    "制马钱子": {
+      "max_g": 0.6,
+      "severity": "critical",
+      "note": "《中国药典》0.3-0.6g，极窄治疗窗"
+    },
+    "马钱子": {
+      "max_g": 0.6,
+      "severity": "critical",
+      "note": "剧毒，须炮制并严格≤0.6g"
+    },
+    "蟾酥": {
+      "max_g": 0.03,
+      "severity": "critical",
+      "note": "《中国药典》0.015-0.03g，多入丸散"
+    },
+    "斑蝥": {
+      "max_g": 0.06,
+      "severity": "critical",
+      "note": "《中国药典》0.03-0.06g，具强烈肾毒"
+    },
+    "生半夏": {
+      "max_g": 9.0,
+      "severity": "high",
+      "note": "内服应优先选用炮制品（法半夏/姜半夏/清半夏）"
+    },
+    "生天南星": {
+      "max_g": 9.0,
+      "severity": "high",
+      "note": "内服应选用制天南星/胆南星"
+    },
+    "生南星": {
+      "max_g": 9.0,
+      "severity": "high",
+      "note": "内服应选用制天南星/胆南星"
+    },
+    "雷公藤": {
+      "max_g": 12.0,
+      "severity": "critical",
+      "note": "强肝肾及生殖毒性，肿瘤合并化疗时高度慎用"
+    },
+    "山豆根": {
+      "max_g": 6.0,
+      "severity": "high",
+      "note": "《中国药典》3-6g，过量可致神经与肝损伤"
+    },
+    "苦杏仁": {
+      "max_g": 10.0,
+      "severity": "high",
+      "note": "《中国药典》5-10g，过量苦杏仁苷水解产氢氰酸"
+    },
+    "川楝子": {
+      "max_g": 10.0,
+      "severity": "high",
+      "note": "《中国药典》5-10g，有肝毒报道"
+    },
+    "鸦胆子": {
+      "max_g": 2.0,
+      "severity": "high",
+      "note": "《中国药典》0.5-2g，须装胶囊或桂圆肉包裹吞服"
+    },
+    "红豆杉": {
+      "max_g": 5.0,
+      "severity": "high",
+      "note": "抗肿瘤有毒饮片，常用2-5g，须先煎1小时"
+    },
+    "商陆": {
+      "max_g": 9.0,
+      "severity": "high",
+      "note": "《中国药典》3-9g"
+    },
+    "洋金花": {
+      "max_g": 0.6,
+      "severity": "critical",
+      "note": "《中国药典》0.3-0.6g"
+    }
+  },
+  "patent_medicine_ingredients": {
+    "肺瘤平膏": {
+      "category": "hospital_preparation",
+      "herbs": [
+        "黄芪",
+        "党参",
+        "麦冬",
+        "白花蛇舌草",
+        "拳参",
+        "败酱草",
+        "苦杏仁",
+        "桃仁",
+        "三七",
+        "白英"
+      ],
+      "toxic_herbs": [],
+      "overlap_caution_herbs": [
+        "苦杏仁"
+      ]
+    },
+    "益肺清化膏": {
+      "category": "national_standard",
+      "herbs": [
+        "黄芪",
+        "党参",
+        "北沙参",
+        "麦冬",
+        "白花蛇舌草",
+        "拳参",
+        "败酱草",
+        "苦杏仁",
+        "紫菀",
+        "川贝母",
+        "仙鹤草",
+        "甘草"
+      ],
+      "toxic_herbs": [],
+      "overlap_caution_herbs": [
+        "苦杏仁"
+      ]
+    },
+    "益肺清化颗粒": {
+      "category": "national_standard",
+      "herbs": [
+        "黄芪",
+        "党参",
+        "北沙参",
+        "麦冬",
+        "白花蛇舌草",
+        "拳参",
+        "败酱草",
+        "苦杏仁",
+        "紫菀",
+        "川贝母",
+        "仙鹤草",
+        "甘草"
+      ],
+      "toxic_herbs": [],
+      "overlap_caution_herbs": [
+        "苦杏仁"
+      ]
+    },
+    "软坚消瘤片": {
+      "category": "hospital_preparation",
+      "herbs": [
+        "夏枯草",
+        "牡蛎",
+        "猫爪草",
+        "浙贝母",
+        "山慈菇",
+        "半枝莲"
+      ],
+      "toxic_herbs": [],
+      "label_note": "依据广安门医院院内制剂说明书核校，不含海藻"
+    },
+    "西黄丸": {
+      "category": "national_standard",
+      "herbs": [
+        "牛黄",
+        "麝香",
+        "乳香",
+        "没药"
+      ],
+      "toxic_herbs": []
+    },
+    "西黄解毒胶囊": {
+      "category": "hospital_preparation",
+      "herbs": [
+        "人工牛黄",
+        "人工麝香",
+        "乳香",
+        "没药",
+        "半枝莲",
+        "白花蛇舌草"
+      ],
+      "toxic_herbs": []
+    },
+    "平消胶囊": {
+      "category": "national_standard",
+      "herbs": [
+        "郁金",
+        "仙鹤草",
+        "五灵脂",
+        "白矾",
+        "硝石",
+        "干漆",
+        "麸炒枳壳",
+        "马钱子粉"
+      ],
+      "toxic_herbs": [
+        "马钱子粉",
+        "干漆"
+      ]
+    },
+    "平消片": {
+      "category": "national_standard",
+      "herbs": [
+        "郁金",
+        "仙鹤草",
+        "五灵脂",
+        "白矾",
+        "硝石",
+        "干漆",
+        "枳壳",
+        "马钱子粉"
+      ],
+      "toxic_herbs": [
+        "马钱子粉",
+        "干漆"
+      ]
+    },
+    "复方万年青胶囊": {
+      "category": "national_standard",
+      "herbs": [
+        "虎眼万年青",
+        "半枝莲",
+        "虎杖",
+        "郁金",
+        "白花蛇舌草",
+        "人参",
+        "丹参",
+        "黄芪",
+        "全蝎",
+        "蜈蚣"
+      ],
+      "toxic_herbs": [
+        "全蝎",
+        "蜈蚣"
+      ]
+    },
+    "华蟾素胶囊": {
+      "category": "national_standard",
+      "herbs": [
+        "干蟾皮"
+      ],
+      "toxic_herbs": [
+        "干蟾皮"
+      ]
+    },
+    "华蟾素片": {
+      "category": "national_standard",
+      "herbs": [
+        "干蟾皮"
+      ],
+      "toxic_herbs": [
+        "干蟾皮"
+      ]
+    },
+    "养正消积胶囊": {
+      "category": "national_standard",
+      "herbs": [
+        "黄芪",
+        "女贞子",
+        "人参",
+        "莪术",
+        "灵芝",
+        "绞股蓝",
+        "炒白术",
+        "半枝莲",
+        "白花蛇舌草",
+        "茯苓",
+        "土鳖虫",
+        "鸡内金",
+        "蛇莓",
+        "白英",
+        "茵陈",
+        "徐长卿"
+      ],
+      "toxic_herbs": [
+        "土鳖虫"
+      ]
+    },
+    "生血丸": {
+      "category": "national_standard",
+      "herbs": [
+        "鹿茸",
+        "黄柏",
+        "山药",
+        "白术",
+        "桑枝",
+        "稻芽",
+        "麦芽",
+        "紫河车",
+        "制何首乌",
+        "仙鹤草",
+        "白扁豆",
+        "稻芽"
+      ],
+      "toxic_herbs": [
+        "制何首乌"
+      ]
+    },
+    "参一胶囊": {
+      "category": "national_standard",
+      "herbs": [
+        "人参皂苷Rg3"
+      ],
+      "toxic_herbs": []
+    },
+    "消癌平片": {
+      "category": "national_standard",
+      "herbs": [
+        "通关藤"
+      ],
+      "toxic_herbs": []
+    },
+    "贞芪扶正颗粒": {
+      "category": "national_standard",
+      "herbs": [
+        "黄芪",
+        "女贞子"
+      ],
+      "toxic_herbs": []
+    },
+    "健脾益肾颗粒": {
+      "category": "national_standard",
+      "herbs": [
+        "党参",
+        "枸杞子",
+        "女贞子",
+        "白术",
+        "菟丝子",
+        "补骨脂"
+      ],
+      "toxic_herbs": [
+        "补骨脂"
+      ]
+    },
+    "志苓胶囊": {
+      "category": "integrative_wm_tcm_caution",
+      "herbs": [
+        "黄芪",
+        "女贞子",
+        "黄精",
+        "北沙参",
+        "麦冬",
+        "党参",
+        "白术",
+        "茯苓",
+        "甘草"
+      ],
+      "hidden_wm_ingredients": [
+        "吲哚美辛",
+        "醋酸地塞米松",
+        "螺内酯",
+        "法莫替丁",
+        "地西泮"
+      ],
+      "toxic_herbs": []
+    }
+  },
+  "herb_drug_interactions": [
+    {
+      "id": "HDI_CYP3A4_TKI",
+      "wm_triggers": [
+        "奥希替尼",
+        "阿美替尼",
+        "伏美替尼",
+        "吉非替尼",
+        "厄洛替尼",
+        "埃克替尼",
+        "克唑替尼",
+        "阿来替尼",
+        "洛拉替尼",
+        "targeted_therapy",
+        "靶向治疗"
+      ],
+      "herb_triggers": [
+        "贯叶连翘",
+        "圣约翰草",
+        "贯叶金丝桃"
+      ],
+      "severity": "critical",
+      "message": "强 CYP3A4 诱导剂（贯叶连翘/圣约翰草）会显著降低 EGFR/ALK-TKI 血药浓度导致耐药或进展，禁止联用。"
+    },
+    {
+      "id": "HDI_BLEEDING_ANTIANGIO",
+      "wm_triggers": [
+        "贝伐珠单抗",
+        "安罗替尼",
+        "阿帕替尼",
+        "雷莫西尤单抗",
+        "anti_angiogenic",
+        "抗血管靶向",
+        "咯血",
+        "咳血"
+      ],
+      "herb_triggers": [
+        "水蛭",
+        "虻虫",
+        "土鳖虫",
+        "莪术",
+        "三棱",
+        "红花",
+        "桃仁",
+        "川芎",
+        "乳香",
+        "没药"
+      ],
+      "min_overlap_count": 3,
+      "severity": "high",
+      "message": "抗血管生成药物（贝伐珠单抗/安罗替尼）或咯血背景合用≥3味强破血逐瘀饮片显著增加出血风险，建议减撤破血药。"
+    },
+    {
+      "id": "HDI_HEPATOTOXIC_CHEMO_TKI",
+      "wm_triggers": [
+        "化疗",
+        "chemotherapy",
+        "靶向",
+        "targeted_therapy",
+        "肝功能异常",
+        "转氨酶升高"
+      ],
+      "herb_triggers": [
+        "雷公藤",
+        "黄药子",
+        "土三七",
+        "何首乌",
+        "补骨脂",
+        "川楝子",
+        "山豆根"
+      ],
+      "min_overlap_count": 2,
+      "severity": "high",
+      "message": "化疗/靶向治疗期间叠加多味潜在肝毒性饮片（何首乌/补骨脂/川楝子/雷公藤/黄药子等）显著升高 DILI 风险。"
+    },
+    {
+      "id": "HDI_ICI_IMMUNOSTIM_IRAE",
+      "wm_triggers": [
+        "免疫性肺炎",
+        "免疫性肝炎",
+        "irAE",
+        "间质性肺炎"
+      ],
+      "herb_triggers": [
+        "附子",
+        "制附子",
+        "肉桂",
+        "干姜",
+        "麻黄"
+      ],
+      "min_overlap_count": 2,
+      "severity": "high",
+      "message": "疑似免疫检查点抑制剂相关肺炎/不良反应（irAE）时应慎用大辛大热助火温燥之品，并先按西医红旗警示评估暂停免疫治疗。"
+    }
+  ],
+  "modern_pharmacopoeia_compliance": {
+    "banned_aristolochic_acid_herbs": {
+      "herbs": [
+        "马兜铃",
+        "关木通",
+        "广防己",
+        "青木香",
+        "天仙藤",
+        "寻骨风",
+        "朱砂莲"
+      ],
+      "severity": "critical",
+      "message": "含马兜铃酸，具明确肾毒性及致癌性，现行药典严禁使用。"
+    },
+    "banned_heavy_metal_herbs": {
+      "herbs": [
+        "朱砂",
+        "雄黄",
+        "轻粉",
+        "红粉",
+        "砒霜",
+        "砒石"
+      ],
+      "severity": "critical",
+      "message": "含汞/砷剧毒矿物药，严禁常规肺癌汤剂内服。"
+    },
+    "wildlife_protected_herbs": {
+      "herbs": [
+        "穿山甲",
+        "犀角",
+        "虎骨",
+        "羚羊角",
+        "熊胆",
+        "天然麝香",
+        "豹骨"
+      ],
+      "severity": "high",
+      "message": "国家重点保护野生动物药材，现行法规与药典严禁临床直接开具，须改为合规替代品（如王不留行/皂角刺代穿山甲、水牛角代犀角、人工麝香代天然麝香）。"
+    },
+    "mandatory_decoction_processing": {
+      "制附子": {
+        "required_keywords": [
+          "先煎"
+        ],
+        "severity": "high",
+        "message": "开具制附子须在煎服法/随访说明中明确标注「先煎30-60分钟」以去乌头碱毒性。"
+      },
+      "附子": {
+        "required_keywords": [
+          "先煎"
+        ],
+        "severity": "critical",
+        "message": "开具附子须使用炮制品（制附子/黑顺片）并明确标注「先煎30-60分钟」。"
+      },
+      "黑顺片": {
+        "required_keywords": [
+          "先煎"
+        ],
+        "severity": "high",
+        "message": "开具黑顺片须明确标注「先煎30-60分钟」。"
+      },
+      "制川乌": {
+        "required_keywords": [
+          "先煎"
+        ],
+        "severity": "critical",
+        "message": "开具制川乌须明确标注「先煎1小时以上」。"
+      },
+      "制草乌": {
+        "required_keywords": [
+          "先煎"
+        ],
+        "severity": "critical",
+        "message": "开具制草乌须明确标注「先煎1小时以上」。"
+      },
+      "红豆杉": {
+        "required_keywords": [
+          "先煎"
+        ],
+        "severity": "high",
+        "message": "开具红豆杉须明确标注「先煎1小时」。"
+      }
+    },
+    "unspecified_processing_check": {
+      "半夏": {
+        "allowed_processed_forms": [
+          "法半夏",
+          "姜半夏",
+          "清半夏",
+          "竹沥半夏"
+        ],
+        "severity": "medium",
+        "message": "处方中仅写「半夏」未注明炮制规格，现代临床须明确为法半夏、姜半夏或清半夏，避免误配生半夏。"
+      },
+      "天南星": {
+        "allowed_processed_forms": [
+          "制天南星",
+          "胆南星"
+        ],
+        "severity": "medium",
+        "message": "处方中仅写「天南星」未注明炮制规格，内服须明确为制天南星或胆南星。"
+      }
+    },
+    "integrative_wm_tcm_patents": {
+      "志苓胶囊": {
+        "severity": "high",
+        "message": "志苓胶囊为中西药复方制剂（含吲哚美辛、醋酸地塞米松、螺内酯、法莫替丁、地西泮），严禁与 NSAIDs/糖皮质激素/镇静药无察觉叠加；在纯中医输出边界（选项A）下须特别预警或改用纯中药制剂。"
+      }
+    }
+  }
+}
